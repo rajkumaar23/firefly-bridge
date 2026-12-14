@@ -270,7 +270,7 @@ ai:
 | `enabled` | bool | no | `false` | Master switch. When absent or `false`, transactions are uploaded unchanged. |
 | `base_url` | string | if enabled | — | OpenAI-compatible API root, including the version segment (e.g. `.../v1`). Requests go to `{base_url}/chat/completions`. |
 | `api_key` | string | no | — | Sent as a `Bearer` token. Supports `${ENV:...}` expansion and `op://` secret references. Omit for auth-less local servers. |
-| `model` | string | if enabled | — | Model name passed to the endpoint. |
+| `model` | string | no | — | Model name passed to the endpoint. When omitted, the endpoint's `GET /models` listing is queried and its **single** advertised model is used automatically; startup fails with the candidate list if the endpoint exposes 0 or more than one model. |
 | `categories` | bool | no | `false` | Let the model assign a category. |
 | `budgets` | bool | no | `false` | Let the model assign a budget. |
 | `overwrite_existing` | bool | no | `false` | Enrich even when the transaction already has a category/budget (e.g. a noisy label from the source CSV), re-mapping it onto Firefly's taxonomy. An existing value is only ever replaced with a better one that exists in Firefly — never blanked out. |

@@ -49,6 +49,13 @@ func New(ctx context.Context, cfg *Config, ff *firefly.ClientWithResponses, apiK
 	cfg.applyDefaults()
 	cfg.APIKey = apiKey
 
+	// Resolve an empty model against the endpoint's listing before the chat
+	// client copies it. Fails startup (rather than guessing) when the endpoint
+	// lists no model or more than one.
+	if err := resolveModel(ctx, cfg, logger); err != nil {
+		return nil, err
+	}
+
 	c := &Categorizer{
 		cfg:    cfg,
 		client: newChatClient(cfg),

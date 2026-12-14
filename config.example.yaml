@@ -48,7 +48,7 @@ ai:
   enabled: false                              # master switch; omit the whole block to disable
   base_url: "http://jetson.local:8080/v1"     # OpenAI-compatible API root (includes /v1)
   api_key: "op://my-vault/openai/token"       # optional; ${ENV:...}/op:// refs supported. Omit for auth-less local servers
-  model: "qwen2.5:9b"                          # model name passed to the endpoint
+  model: "qwen2.5:9b"                          # model name passed to the endpoint; optional — omit to auto-use the endpoint's single GET /models entry (fails at startup if it lists 0 or >1)
   categories: true                            # let the model assign categories
   budgets: false                              # let the model assign budgets
   overwrite_existing: false                   # re-map noisy bank labels onto Firefly's taxonomy; never blanks a value, only replaces it with a better existing one
