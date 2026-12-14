@@ -26,7 +26,11 @@ type Config struct {
 	APIKey string `yaml:"api_key"`
 
 	// Model is the model name passed to the endpoint, e.g. "qwen2.5:9b".
-	Model string `yaml:"model" validate:"required_if=Enabled true"`
+	// Optional: when empty, the endpoint is queried via GET /models and its
+	// single advertised model is used. If the endpoint lists no model, or more
+	// than one, startup fails with an error naming the candidates — set Model
+	// explicitly in that case.
+	Model string `yaml:"model"`
 
 	// Categories, when true, lets the model assign a category. Budgets does the
 	// same for budgets. Both default to false so the user opts into each
