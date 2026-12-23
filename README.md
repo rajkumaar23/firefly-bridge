@@ -8,6 +8,12 @@
 
 # Firefly Bridge
 
+[![Latest release](https://img.shields.io/github/v/release/rajkumaar23/firefly-bridge?label=release&color=blue)](https://github.com/rajkumaar23/firefly-bridge/releases/latest)
+[![CI](https://github.com/rajkumaar23/firefly-bridge/actions/workflows/release.yml/badge.svg)](https://github.com/rajkumaar23/firefly-bridge/actions/workflows/release.yml)
+![Go 1.26](https://img.shields.io/badge/Go-1.26-00ADD8?logo=go&logoColor=white)
+[![Docker image](https://img.shields.io/badge/Docker-portfolio--sync-2496ED?logo=docker&logoColor=white)](https://ghcr.io/rajkumaar23/firefly-portfolio-sync)
+[![License GPL-3.0](https://img.shields.io/badge/License-GPL--3.0-blue.svg)](LICENSE)
+
 A semi-automatic bridge between banks, brokerages, and [Firefly III](https://firefly-iii.org/).
 
 Firefly Bridge fetches transactions and balances directly from financial institutions using browser automation and CSV exports, then imports them into [Firefly III](https://firefly-iii.org/) in a deterministic and repeatable way. The goal is not to provide a universal, plug-and-play solution, but a transparent and customizable pipeline that can be adapted to any institution or account structure.
@@ -54,7 +60,7 @@ All persistent data lives in one per-platform directory (no more CWD-scattered f
 
 Contents: `.state.json` (sync state), `chromedp-data/` (browser session — this grows large), `downloads/` (ephemeral), `update-check.json`. On the first run with an upgraded binary, if no browser profile exists yet in the data dir, firefly-bridge asks whether you have used an older install: if yes, it asks for the project directory that holds the old `chromedp-data/` (usually the cloned repo directory — both `<project>` and `<project>/chromedp-data` are accepted; press Enter to skip and start fresh) and copies it in, carrying over the `.state.json` next to it — the original files are left in place, so your logged-in sessions survive. If no (or on a non-interactive run such as cron), a fresh profile is started. If you run from a directory that still has an old `.state.json`, it is copied into the data dir automatically. Delete the cache directory to force re-login everywhere.
 
-To build from source instead, `go build ./cmd/firefly-bridge` (Go 1.25+, CGO required for the 1Password SDK) produces a `dev` build: no update check, one info line at startup.
+To build from source instead, `go build ./cmd/firefly-bridge` (Go 1.26+, CGO required for the 1Password SDK) produces a `dev` build: no update check, one info line at startup.
 
 ---
 
